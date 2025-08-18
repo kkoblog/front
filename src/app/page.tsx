@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { calculateSoulColor } from '@/utils/soulColorCalculator';
 import { soulColorsData, SoulColorType, SoulColorData } from '@/data/soulColors';
+import DoshaDiagnosis from './components/DoshaDiagnosis';
 
 type DiagnosisType = '魂の色' | '食・体質' | '嗅覚' | null;
 
@@ -215,7 +216,7 @@ export default function Home() {
 
   const diagnosisTypes = [
     { type: '魂の色', emoji: '🎨', description: '誕生日から魂の色を診断します' },
-    { type: '食・体質', emoji: '🍽️', description: '準備中...' },
+    { type: '食・体質', emoji: '🍽️', description: '質問に答えてあなたの体質タイプを診断します' },
     { type: '嗅覚', emoji: '👃', description: '準備中...' },
   ] as const;
 
@@ -233,8 +234,8 @@ export default function Home() {
                   key={type}
                   onClick={() => setSelectedDiagnosis(type as DiagnosisType)}
                   className={`p-8 rounded-2xl shadow-lg bg-white hover:bg-gray-50 transition-all transform hover:scale-105
-                    ${type === '魂の色' ? '' : 'opacity-50 cursor-not-allowed'}`}
-                  disabled={type !== '魂の色'}
+                    ${type === '嗅覚' ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  disabled={type === '嗅覚'}
                 >
                   <div className="text-5xl mb-4">{emoji}</div>
                   <div className="text-xl font-semibold mb-2">{type}診断</div>
@@ -252,6 +253,7 @@ export default function Home() {
               ← 診断メニューに戻る
             </button>
             {selectedDiagnosis === '魂の色' && <SoulColorDiagnosis />}
+            {selectedDiagnosis === '食・体質' && <DoshaDiagnosis />}
           </div>
         )}
       </div>
